@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live & Regard - Fashion Magazine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-size: 2.5em;
+            font-family: 'Brush Script MT', cursive;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 5px rgba(255,215,0,0.5)); }
+            50% { filter: drop-shadow(0 0 15px rgba(255,215,0,0.8)); }
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: white;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: #ffd700;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%);
+            padding: 40px 20px;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+            animation: slideRight 0.8s ease;
+        }
+
+        @keyframes slideRight {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-item {
+            padding: 18px 25px;
+            margin: 15px 0;
+            color: white;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-left: 4px solid transparent;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-item:hover::before {
+            width: 100%;
+        }
+
+        .nav-item:hover {
+            color: #1a1a1a;
+            border-left-color: #ffd700;
+            transform: translateX(10px);
+            font-weight: bold;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            color: #1a1a1a;
+            border-left-color: #ffd700;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 50px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,240,240,0.9) 100%);
+            border-radius: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #1a1a1a, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: #555;
+            font-family: 'Arial', sans-serif;
+            animation: slideUp 1s ease 0.2s backwards;
+        }
+
+        .hero-figures {
+            display: flex;
+            justify-content: center;
+            gap: 100px;
+            margin-top: 40px;
+        }
+
+        .figure {
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .figure:nth-child(2) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .figure-icon {
+            font-size: 5em;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+        }
+
+        .figure-label {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c2c2c;
+        }
+
+        /* Keyword Cloud */
+        .keyword-cloud {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease 0.5s backwards;
+        }
+
+        .keyword-cloud h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+            font-size: 2em;
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .keyword {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.95em;
+            border: 2px solid transparent;
+        }
+
+        .keyword:hover {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+            border-color: #ffd700;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .content-card:nth-child(1) { animation-delay: 0.1s; }
+        .content-card:nth-child(2) { animation-delay: 0.2s; }
+        .content-card:nth-child(3) { animation-delay: 0.3s; }
+        .content-card:nth-child(4) { animation-delay: 0.4s; }
+        .content-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,215,0,0.9), rgba(255,237,78,0.9));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 50px rgba(255,215,0,0.4);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .content-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content-card:hover .card-content {
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .card-description {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .content-card:hover .card-description {
+            color: rgba(255,255,255,0.95);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-family: 'Arial', sans-serif;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-figures {
+                gap: 50px;
+            }
+
+            header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 2em;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Live & Regard</div>
+        <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="en">ENG</button>
+            <button class="lang-btn" data-lang="ru">RUS</button>
+            <button class="lang-btn" data-lang="am">ARM</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <div class="nav-item active" data-section="news">
+                <span class="nav-text">News / Mode</span>
+            </div>
+            <div class="nav-item" data-section="women">
+                <span class="nav-text">Women</span>
+            </div>
+            <div class="nav-item" data-section="men">
+                <span class="nav-text">Men</span>
+            </div>
+            <div class="nav-item" data-section="kids">
+                <span class="nav-text">Kids</span>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Fashion & Lifestyle Magazine</h1>
+                    <p class="hero-subtitle">Discover the latest trends and timeless style</p>
+                    <div class="hero-figures">
+                        <div class="figure">
+                            <div class="figure-icon">👩‍🦰</div>
+                            <div class="figure-label">Women</div>
+                        </div>
+                        <div class="figure">
+                            <div class="figure-icon">👨</div>
+                            <div class="figure-label">Men</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="keyword-cloud">
+                <h2>Trending Keywords</h2>
+                <div class="keywords">
+                    <span class="keyword">Fashion</span>
+                    <span class="keyword">Style</span>
+                    <span class="keyword">Trends</span>
+                    <span class="keyword">Beauty</span>
+                    <span class="keyword">Lifestyle</span>
+                    <span class="keyword">Culture</span>
+                    <span class="keyword">Modern</span>
+                    <span class="keyword">Elegant</span>
+                    <span class="keyword">Luxury</span>
+                    <span class="keyword">Chic</span>
+                    <span class="keyword">Designer</span>
+                    <span class="keyword">Couture</span>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Glamour" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Glamour</h3>
+                        <p class="card-description">Explore the world of high fashion and celebrity style with our exclusive glamour coverage.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500" alt="Modern" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Modern</h3>
+                        <p class="card-description">Stay ahead of the curve with contemporary fashion trends and innovative designs.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" alt="Mode & Culture" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Mode & Culture</h3>
+                        <p class="card-description">Where fashion meets culture - discover the stories behind the styles.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=500" alt="Women vs Men" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Women vs Men</h3>
+                        <p class="card-description">Comparative insights into fashion trends across genders and styles.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" alt="Kids" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Kids</h3>
+                        <p class="card-description">Adorable and stylish fashion for the little ones in your life.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Live & Regard. All Rights Reserved. | Fashion Magazine</p>
+    </footer>
+
+    <script>
+        // Translations
+        const translations = {
+            en: {
+                heroTitle: 'Fashion & Lifestyle Magazine',
+                heroSubtitle: 'Discover the latest trends and timeless style',
+                women: 'Women',
+                men: 'Men',
+                newsMode: 'News / Mode',
+                kids: 'Kids',
+                trendingKeywords: 'Trending Keywords',
+                glamourTitle: 'Glamour',
+                glamourDesc: 'Explore the world of high fashion and celebrity style with our exclusive glamour coverage.',
+                modernTitle: 'Modern',
+                modernDesc: 'Stay ahead of the curve with contemporary fashion trends and innovative designs.',
+                cultureTitle: 'Mode & Culture',
+                cultureDesc: 'Where fashion meets culture - discover the stories behind the styles.',
+                vsTitle: 'Women vs Men',
+                vsDesc: 'Comparative insights into fashion trends across genders and styles.',
+                kidsTitle: 'Kids',
+                kidsDesc: 'Adorable and stylish fashion for the little ones in your life.',
+                footer: '© 2025 Live & Regard. All Rights Reserved. | Fashion Magazine'
+            },
+            ru: {
+                heroTitle: 'Журнал моды и стиля жизни',
+                heroSubtitle: 'Откройте для себя последние тенденции и вневременной стиль',
+                women: 'Женщины',
+                men: 'Мужчины',
+                newsMode: 'Новости / Мода',
+                kids: 'Дети',
+                trendingKeywords: 'Популярные ключевые слова',
+                glamourTitle: 'Гламур',
+                glamourDesc: 'Исследуйте мир высокой моды и стиля знаменитостей с нашим эксклюзивным освещением.',
+                modernTitle: 'Современный',
+                modernDesc: 'Будьте впереди с современными модными тенденциями и инновационными дизайнами.',
+                cultureTitle: 'Мода и культура',
+                cultureDesc: 'Где мода встречается с культурой - откройте истории за стилями.',
+                vsTitle: 'Женщины против мужчин',
+                vsDesc: 'Сравнительные взгляды на модные тенденции в разных полах и стилях.',
+                kidsTitle: 'Дети',
+                kidsDesc: 'Очаровательная и стильная мода для маленьких в вашей жизни.',
+                footer: '© 2025 Live & Regard. Все права защищены. | Модный журнал'
+            },
+            am: {
+                heroTitle: 'Նորաձևություն և կենցաղ',
+                heroSubtitle: 'Բացահայտեք վերջին միտումները և անժամանակ ոճը',
+                women: 'Կանայք',
+                men: 'Տղամարդիկ',
+                newsMode: 'Նորություններ / Նորաձևություն',
+                kids: 'Երեխաներ',
+                trendingKeywords: 'Տրենդային բառեր',
+                glamourTitle: 'Գլամուր',
+                glamourDesc: 'Բացահայտեք բարձր նորաձևության աշխարհը մեր հատուկ ծածկույթով:',
+                modernTitle: 'Ժամանակակից',
+                modernDesc: 'Մնացեք առաջ ժամանակակից նորաձևության միտումներով և նորարարական դիզայնով:',
+                cultureTitle: 'Նորաձևություն և մշակույթ',
+                cultureDesc: 'Որտեղ նորաձևությունը հանդիպում է մշակույթին - բացահայտեք պատմությունները ոճերի հետևում:',
+                vsTitle: 'Կանայք ընդդեմ տղամարդկանց',
+                vsDesc: 'Համեմատական տեսակետներ սեռերի և ոճերի միջև նորաձևության միտումների վերաբերյալ:',
+                kidsTitle: 'Երեխաներ',
+                kidsDesc: 'Հմայիչ և ոճային նորաձևություն ձեր փոքրիկների համար:',
+                footer: '© 2025 Live & Regard. Բոլոր իրավունքները պաշտպանված են: | Նորաձևության ամսագիր'
+            }
+        };
+
+        // Language switcher
+        const langButtons = document.querySelectorAll('.lang-btn');
+        let currentLang = 'en';
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLang = btn.dataset.lang;
+                updateLanguage();
+            });
+        });
+
+        function updateLanguage() {
+            const t = translations[currentLang];
+            
+            document.querySelector('.hero-title').textContent = t.heroTitle;
+            document.querySelector('.hero-subtitle').textContent = t.heroSubtitle;
+            document.querySelectorAll('.figure-label')[0].textContent = t.women;
+            document.querySelectorAll('.figure-label')[1].textContent = t.men;
+            document.querySelector('.keyword-cloud h2').textContent = t.trendingKeywords;
+            
+            const navTexts = document.querySelectorAll('.nav-text');
+            navTexts[0].textContent = t.newsMode;
+            navTexts[1].textContent = t.women;
+            navTexts[2].textContent = t.men;
+            navTexts[3].textContent = t.kids;
+            
+            const cardTitles = document.querySelectorAll('.card-title');
+            const cardDescs = document.querySelectorAll('.card-description');
+            
+            cardTitles[0].textContent = t.glamourTitle;
+            cardDescs[0].textContent = t.glamourDesc;
+            
+            cardTitles[1].textContent = t.modernTitle;
+            cardDescs[1].textContent = t.modernDesc;
+            
+            cardTitles[2].textContent = t.cultureTitle;
+            cardDescs[2].textContent = t.cultureDesc;
+            
+            cardTitles[3].textContent = t.vsTitle;
+            cardDescs[3].textContent = t.vsDesc;
+            
+            cardTitles[4].textContent = t.kidsTitle;
+            cardDescs[4].textContent = t.kidsDesc;
+            
+            document.querySelector('footer p').textContent = t.footer;
+        }
+
+        // Navigation
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Smooth scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Keyword cloud interaction
+        const keywords = document.querySelectorAll('.keyword');
+        
+        keywords.forEach(keyword => {
+            keyword.addEventListener('click', () => {
+                keyword.style.animation = 'none';
+                setTimeout(() => {
+                    keyword.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Card hover sound effect (visual feedback)
+        const cards = document.querySelectorAll('.content-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
